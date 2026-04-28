@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<a href="/add">add</a>
+<div th:if="${#lists.isEmpty(artist)}">
+    <p>ko co danh sach</p>
+</div>
+<table border="1" cellpadding="6" cellspacing="8" th:if="${!#lists.isEmpty(artist)}">
+    <tr>
+        <td>Id</td>
+        <td>Title</td>
+        <td>Artist</td>
+        <td>Date</td>
+    </tr>
+    <tr th:each="a: ${artist}">
+        <td th:text="${a.id}"></td>
+        <td th:text="${a.title}"></td>
+        <td th:text="${a.artist}"></td>
+        <td th:text="${a.date}"></td>
+        <td>
+            <a href="@{'/delete/' + ${a.id}}">delete</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
